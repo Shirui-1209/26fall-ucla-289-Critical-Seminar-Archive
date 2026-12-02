@@ -6,6 +6,12 @@
  document.querySelector("#introduction").textContent=data.introduction;
  let unit=0, active=null, pinned=false, timer=null, drag=null, suppressClick=false;
  const buttons=new Map();
+ let photoIndex=0;
+ const photos=p=>p.images?.length?p.images:[p.image];
+ const thumbs=document.querySelector('#preview-thumbnails');
+ const setPhoto=i=>{if(!active)return;const list=photos(active);photoIndex=(i+list.length)%list.length;const img=document.querySelector('#preview-image');img.src=list[photoIndex];img.alt=active.title+' — image '+(photoIndex+1)+' of '+list.length;[...thumbs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===photoIndex)));};
+ document.querySelector('#previous-photo').onclick=()=>setPhoto(photoIndex-1);
+ document.querySelector('#next-photo').onclick=()=>setPhoto(photoIndex+1);
  const close=()=>{clearTimeout(timer);preview.hidden=true;pinned=false;if(active)buttons.get(active.id)?.setAttribute("aria-expanded","false");active=null;};
  const scheduleClose=()=>{if(!pinned){clearTimeout(timer);timer=setTimeout(close,220);}};
  const position=button=>{
@@ -20,7 +26,8 @@
   if(pinned&&active?.id!==project.id)return;
   if(active)buttons.get(active.id)?.setAttribute("aria-expanded","false");
   active=project;preview.style.setProperty("--color",data.lanes[project.lane].color);button.setAttribute("aria-expanded","true");
-  document.querySelector("#preview-image").src=project.image;
+  const list=photos(project);thumbs.replaceChildren();thumbs.hidden=list.length<2;document.querySelector('#photo-controls').hidden=list.length<2;
+  if(list.length>1)list.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show image '+(i+1));const img=document.createElement('img');img.src=src;img.alt='';b.append(img);b.onclick=()=>setPhoto(i);thumbs.append(b);});setPhoto(0);
   document.querySelector("#preview-image").alt=project.title;
   document.querySelector("#preview-title").textContent=project.title;
   document.querySelector("#preview-year").textContent=project.year;
@@ -37,12 +44,12 @@
  };
  function render(){
   const fraction=viewport.scrollWidth>viewport.clientWidth?viewport.scrollLeft/(viewport.scrollWidth-viewport.clientWidth):0;
-  unit=Math.max(45,(viewport.clientWidth-80)/data.visibleYears);
+  unit=150;
   canvas.style.width=((data.endYear-data.startYear)*unit+300)+"px";
   const axis=document.querySelector("#axis"),lanes=document.querySelector("#lanes"),materials=document.querySelector("#materials");
   axis.replaceChildren();lanes.replaceChildren();materials.replaceChildren();buttons.clear();
   for(let year=data.startYear;year<=data.endYear;year++){
-   const tick=document.createElement("div");tick.className="tick"+(year%5===0||year===data.startYear||year===data.endYear?" major":"");
+   const tick=document.createElement("div");tick.className="tick"+(year%5===0||year===data.startYear?" major":"");
    tick.style.left=(25+(year-data.startYear)*unit)+"px";
    const text=document.createElement("span");text.textContent=year;tick.append(text);axis.append(tick);
    if(data.materialsByYear[year]){const label=document.createElement("span");label.className="material-label";label.style.left=tick.style.left;label.textContent=data.materialsByYear[year];materials.append(label);}
@@ -54,15 +61,15 @@
    const tracks=[];
    data.projects.filter(p=>p.lane===index).sort((a,b)=>a.year-b.year).forEach(project=>{
     const left=35+(project.year-data.startYear)*unit;
-    let track=tracks.findIndex(end=>end+15<left);if(track<0)track=tracks.length;tracks[track]=left+244;
+    let track=tracks.findIndex(end=>end+15<left);if(track<0)track=tracks.length;tracks[track]=left+130;
     const button=document.createElement("button");button.type="button";button.className="project";button.style.left=left+"px";
     if(track)button.style.top=(24+track*63)+"px";
     button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls","preview");
-    const img=document.createElement("img");img.src=project.image;img.alt="";
+    const img=document.createElement("img");img.src=photos(project)[0];img.alt="";
     const copy=document.createElement("span");copy.className="project-copy";
     const year=document.createElement("span");year.className="project-year";year.textContent=project.year;
     const title=document.createElement("span");title.className="project-name";title.textContent=project.title;
-    copy.append(year,title);button.append(img,copy);buttons.set(project.id,button);
+    const nameRow=document.createElement('span');nameRow.className='project-name-row';nameRow.append(title);copy.append(year,nameRow);button.append(img,copy);if(photos(project).length>1){const n=document.createElement('span');n.className='photo-count';n.textContent='+'+(photos(project).length-1);n.setAttribute('aria-label',(photos(project).length-1)+' more photos');nameRow.append(n);}buttons.set(project.id,button);
     button.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse"&&!drag)show(project,button);});
     button.addEventListener("pointerleave",scheduleClose);
     button.addEventListener("focus",()=>show(project,button));
