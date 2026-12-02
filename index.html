@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCLA Model Archive</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="intro">
+ <div class="range" id="range"></div>
+ <h1 id="title"></h1>
+ <p id="introduction"></p>
+</header>
+<main>
+ <section id="viewport" aria-label="Model archive timeline. Drag horizontally, or use the left and right arrow keys." tabindex="0">
+  <div id="canvas"><div id="axis"></div><div id="lanes"></div><div id="materials" aria-label="Material information"></div></div>
+ </section>
+ <footer><span>Drag to explore</span><span>Hover to preview · Click to keep open</span></footer>
+</main>
+<aside id="preview" aria-label="Project details" hidden>
+ <img id="preview-image" alt="">
+ <div class="preview-content">
+  <div class="preview-meta"><span id="preview-dot"></span><span id="preview-year"></span></div>
+  <h2 id="preview-title"></h2>
+  <dl id="preview-fields"></dl>
+  <p id="preview-description"></p>
+  <div class="preview-source"><a id="preview-link" target="_blank" rel="noopener noreferrer">View source</a><span id="empty-source">Source not added</span></div>
+ </div>
+ <button id="close-preview" aria-label="Close project details">×</button>
+</aside>
+</body>
+</html>
