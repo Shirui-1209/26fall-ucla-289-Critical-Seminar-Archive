@@ -91,6 +91,13 @@
  document.addEventListener("click",event=>{if(!preview.contains(event.target)&&!event.target.closest(".project"))close();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
  viewport.addEventListener("keydown",event=>{if(event.target===viewport&&["ArrowLeft","ArrowRight","Home","End"].includes(event.key)){event.preventDefault();close();if(event.key==="Home")viewport.scrollLeft=0;else if(event.key==="End")viewport.scrollLeft=viewport.scrollWidth;else viewport.scrollLeft+=(event.key==="ArrowRight"?1:-1)*unit*3;}});
+ viewport.addEventListener("wheel",event=>{
+  if(event.ctrlKey)return;
+  const scale=event.deltaMode===1?16:event.deltaMode===2?viewport.clientWidth:1;
+  const delta=(Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY)*scale;
+  if(!delta)return;
+  event.preventDefault();viewport.scrollLeft+=delta;
+ },{passive:false});
  viewport.addEventListener("pointerdown",event=>{if(event.pointerType!=="mouse"||event.button!==0)return;drag={x:event.clientX,scroll:viewport.scrollLeft,id:event.pointerId,moved:false};suppressClick=false;});
  viewport.addEventListener("pointermove",event=>{if(!drag)return;const dx=event.clientX-drag.x;if(Math.abs(dx)>5&&!drag.moved){drag.moved=true;viewport.setPointerCapture(event.pointerId);viewport.classList.add("dragging");close();}if(drag.moved)viewport.scrollLeft=drag.scroll-dx;});
  function stopDrag(){if(!drag)return;suppressClick=drag.moved;if(viewport.hasPointerCapture(drag.id))viewport.releasePointerCapture(drag.id);drag=null;viewport.classList.remove("dragging");setTimeout(()=>suppressClick=false,0);}
