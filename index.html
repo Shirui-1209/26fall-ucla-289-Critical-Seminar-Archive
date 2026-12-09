@@ -260,7 +260,7 @@
       background-image: url("paper-texture.jpg");
       background-size: 320px 320px;
       background-repeat: repeat;
-      border: 1px solid var(--ink);
+      border: 2px solid var(--ink);
       box-shadow:
         0 1px 2px rgba(0, 0, 0, 0.09),
         0 4px 10px -2px rgba(0, 0, 0, 0.06),
@@ -417,9 +417,9 @@
 
     .slip-mat-val {
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 600;
-      line-height: 14px;
+      line-height: 15px;
       color: #111111;
     }
 
@@ -497,88 +497,88 @@
 
     const RECORDS = [
       // 1977 (4)
-      { year: 1977, row: 0, img: "1977_Paulsen_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "Paulsen", matText: "White cardstock", source: "Core Samples, photographic slide", mats: ["paper"] },
-      { year: 1977, row: 1, img: "1977_kyrk_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "M. Kyrk", matText: "White cardstock", source: "Core Samples, photographic slide", mats: ["paper"] },
-      { year: 1977, row: 2, img: "1977_ST_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "Stanislaw", matText: "Wood sheet and cardstock", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
-      { year: 1977, row: 3, img: "1977_ST_02.jpg", course: "ARCH 414", date: "Fall 1977", student: "Stanislaw", matText: "Wood sheet and cardstock", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1977, row: 0, img: "1977_Paulsen_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "Paulsen", matText: "White Cardstock", source: "Core Samples, photographic slide", mats: ["paper"] },
+      { year: 1977, row: 1, img: "1977_kyrk_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "M. Kyrk", matText: "White Cardstock", source: "Core Samples, photographic slide", mats: ["paper"] },
+      { year: 1977, row: 2, img: "1977_ST_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "Stanislaw", matText: "Wood Sheet, Cardstock", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1977, row: 3, img: "1977_ST_02.jpg", course: "ARCH 414", date: "Fall 1977", student: "Stanislaw", matText: "Wood Sheet, Cardstock", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
 
       // 1981 (2)
-      { year: 1981, row: 0, img: "1981_molly_01.jpg", course: "ARCH 414", date: "Fall 1981", student: "Molly Schneider", matText: "Model-making cardboard and wood strips", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood"] },
-      { year: 1981, row: 1, img: "1981_molly_02.jpg", course: "ARCH 414", date: "Fall 1981", student: "Molly Schneider", matText: "Model-making cardboard and wood strips", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood"] },
+      { year: 1981, row: 0, img: "1981_molly_01.jpg", course: "ARCH 414", date: "Fall 1981", student: "Molly Schneider", matText: "Model-Making Cardboard, Wood Strips", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood"] },
+      { year: 1981, row: 1, img: "1981_molly_02.jpg", course: "ARCH 414", date: "Fall 1981", student: "Molly Schneider", matText: "Model-Making Cardboard, Wood Strips", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood"] },
 
       // 1982 (2)
-      { year: 1982, row: 0, img: "1982_cooperman_03.jpg", course: "ARCH 415", date: "Winter 1982", student: "William Cooperman, Michael Moran, David Piscuskas, Kathleen Rusch, Catherine Wilson", matText: "Clear plastic sheets, cardstock, and thin wood sheets", source: "Core Samples, book", mats: ["paper", "wood", "plastic"] },
-      { year: 1982, row: 1, img: "1982_cooperman_02.jpg", course: "ARCH 415", date: "Winter 1982", student: "William Cooperman, Michael Moran, David Piscuskas, Kathleen Rusch, Catherine Wilson", matText: "Clear plastic sheets, cardstock, and thin wood sheets", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood", "plastic"] },
+      { year: 1982, row: 0, img: "1982_cooperman_03.jpg", course: "ARCH 415", date: "Winter 1982", student: "William Cooperman, Michael Moran, David Piscuskas, Kathleen Rusch, Catherine Wilson", matText: "Clear Plastic Sheets, Cardstock, Thin Wood Sheets", source: "Core Samples, book", mats: ["paper", "wood", "plastic"] },
+      { year: 1982, row: 1, img: "1982_cooperman_02.jpg", course: "ARCH 415", date: "Winter 1982", student: "William Cooperman, Michael Moran, David Piscuskas, Kathleen Rusch, Catherine Wilson", matText: "Clear Plastic Sheets, Cardstock, Thin Wood Sheets", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood", "plastic"] },
 
       // 1983 (3)
-      { year: 1983, row: 0, img: "1983_Danelle_01.jpg", course: "ARCH 414", date: "Fall 1983", student: "Danelle Guthrie", matText: "Wood blocks", source: "Core Samples, book", mats: ["wood"] },
-      { year: 1983, row: 1, img: "1983_Yutaka_01.jpg", course: "ARCH 414", date: "Fall 1983", student: "Yutaka Masuda", matText: "Wood blocks and wood sheets", source: "Core Samples, book", mats: ["wood"] },
-      { year: 1983, row: 2, img: "1983_Yutaka_02.jpg", course: "ARCH 414", date: "Fall 1983", student: "Yutaka Masuda", matText: "Wood blocks and wood sheets", source: "Core Samples, book", mats: ["wood"] },
+      { year: 1983, row: 0, img: "1983_Danelle_01.jpg", course: "ARCH 414", date: "Fall 1983", student: "Danelle Guthrie", matText: "Wood Blocks", source: "Core Samples, book", mats: ["wood"] },
+      { year: 1983, row: 1, img: "1983_Yutaka_01.jpg", course: "ARCH 414", date: "Fall 1983", student: "Yutaka Masuda", matText: "Wood Blocks, Wood Sheets", source: "Core Samples, book", mats: ["wood"] },
+      { year: 1983, row: 2, img: "1983_Yutaka_02.jpg", course: "ARCH 414", date: "Fall 1983", student: "Yutaka Masuda", matText: "Wood Blocks, Wood Sheets", source: "Core Samples, book", mats: ["wood"] },
 
       // 1993 (3)
-      { year: 1993, row: 0, img: "1993_Tanya_03.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, wood sheets, and wood strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
-      { year: 1993, row: 1, img: "1993_Tanya_01.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, wood sheets, and wood strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
-      { year: 1993, row: 2, img: "1993_Tanya_02.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, wood sheets, and wood strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1993, row: 0, img: "1993_Tanya_03.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, Wood Sheets, Wood Strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1993, row: 1, img: "1993_Tanya_01.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, Wood Sheets, Wood Strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1993, row: 2, img: "1993_Tanya_02.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, Wood Sheets, Wood Strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
 
       // 1994 (1)
-      { year: 1994, row: 0, img: "1994_Joe_01.jpg", course: "ARCH 414", date: "Fall 1994", student: "Joe Tui", matText: "Cardboard, wood strips, translucent sheets, and metal mesh", source: "Core Samples, photographic slide", mats: ["paper", "wood", "metal", "plastic"] },
+      { year: 1994, row: 0, img: "1994_Joe_01.jpg", course: "ARCH 414", date: "Fall 1994", student: "Joe Tui", matText: "Cardboard, Wood Strips, Translucent Sheets, Metal Mesh", source: "Core Samples, photographic slide", mats: ["paper", "wood", "metal", "plastic"] },
 
       // 1997 (5)
-      { year: 1997, row: 0, img: "1997_Nicole_01.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron wire and paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
-      { year: 1997, row: 1, img: "1997_Nicole_02.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron wire and paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
-      { year: 1997, row: 2, img: "1997_Nicole_03.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron wire and paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
-      { year: 1997, row: 3, img: "1997_Jennifer_01.jpg", course: "ARCH 414", date: "Fall 1997", student: "Jennifer Breaks", matText: "Iron wire and metal mesh", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
-      { year: 1997, row: 4, img: "1997_Jennifer_02.jpg", course: "ARCH 414", date: "Fall 1997", student: "Jennifer Breaks", matText: "Iron wire and metal mesh", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 0, img: "1997_Nicole_01.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron Wire, Paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 1, img: "1997_Nicole_02.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron Wire, Paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 2, img: "1997_Nicole_03.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron Wire, Paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 3, img: "1997_Jennifer_01.jpg", course: "ARCH 414", date: "Fall 1997", student: "Jennifer Breaks", matText: "Iron Wire, Metal Mesh", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 4, img: "1997_Jennifer_02.jpg", course: "ARCH 414", date: "Fall 1997", student: "Jennifer Breaks", matText: "Iron Wire, Metal Mesh", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
 
       // 2010 (4)
-      { year: 2010, row: 0, img: "2010_Ido_01.jpg", course: "ARCH 415", date: "Winter 2010", student: "Ido Biran", matText: "Wood sheets and cardstock", source: "https://fr.scribd.com/document/61109181/Ido-Biran-CV-Portfolio-2011", mats: ["paper", "wood"] },
+      { year: 2010, row: 0, img: "2010_Ido_01.jpg", course: "ARCH 415", date: "Winter 2010", student: "Ido Biran", matText: "Wood Sheets, Cardstock", source: "https://fr.scribd.com/document/61109181/Ido-Biran-CV-Portfolio-2011", mats: ["paper", "wood"] },
       { year: 2010, row: 1, img: "2010_Cody_01.jpg", course: "ARCH 414", date: "Fall 2010", student: "Cody Campbell", matText: "PLA", source: "https://archinect.com/people/project/53644141/k-town-k-nection/53646458", mats: ["polymers"] },
       { year: 2010, row: 2, img: "2010_Cody_02.jpg", course: "ARCH 414", date: "Fall 2010", student: "Cody Campbell", matText: "PLA", source: "https://archinect.com/people/project/53644141/k-town-k-nection/53646458", mats: ["polymers"] },
-      { year: 2010, row: 3, img: "2010_Kayeon_01.jpg", course: "ARCH 414", date: "Fall 2010", student: "Kayeon Lee", matText: "Laser-cut cardstock and dark-colored cardstock", source: "https://aud.ucla.edu/news-events/news/welcome-fall-2020-visiting-faculty-kayeon-lee-and-regina-teng", mats: ["paper"] },
+      { year: 2010, row: 3, img: "2010_Kayeon_01.jpg", course: "ARCH 414", date: "Fall 2010", student: "Kayeon Lee", matText: "Laser-Cut Cardstock, Dark-Colored Cardstock", source: "https://aud.ucla.edu/news-events/news/welcome-fall-2020-visiting-faculty-kayeon-lee-and-regina-teng", mats: ["paper"] },
 
       // 2011 (2)
-      { year: 2011, row: 0, img: "2011_Cody_01.jpg", course: "ARCH 415", date: "Winter 2011", student: "Cody Campbell", matText: "Foam and model-making cardboard", source: "https://archinect.com/people/project/53644141/steel-house-diffused-living/53645992", mats: ["paper", "foam"] },
-      { year: 2011, row: 1, img: "2011_Cody_02.jpg", course: "ARCH 415", date: "Winter 2011", student: "Cody Campbell", matText: "Foam and model-making cardboard", source: "https://archinect.com/people/project/53644141/steel-house-diffused-living/53645992", mats: ["paper", "foam"] },
+      { year: 2011, row: 0, img: "2011_Cody_01.jpg", course: "ARCH 415", date: "Winter 2011", student: "Cody Campbell", matText: "Foam, Model-Making Cardboard", source: "https://archinect.com/people/project/53644141/steel-house-diffused-living/53645992", mats: ["paper", "foam"] },
+      { year: 2011, row: 1, img: "2011_Cody_02.jpg", course: "ARCH 415", date: "Winter 2011", student: "Cody Campbell", matText: "Foam, Model-Making Cardboard", source: "https://archinect.com/people/project/53644141/steel-house-diffused-living/53645992", mats: ["paper", "foam"] },
 
       // 2015 (1)
-      { year: 2015, row: 0, img: "2015_Dami_01.jpg", course: "ARCH 415", date: "Winter 2015", student: "Dami Olufowoshe", matText: "Wood, cardboard, and paper", source: "https://archinect.com/damio/project/c-a-s-e-s-t-u-d-y-8-5", mats: ["paper", "wood"] },
+      { year: 2015, row: 0, img: "2015_Dami_01.jpg", course: "ARCH 415", date: "Winter 2015", student: "Dami Olufowoshe", matText: "Wood, Cardboard, Paper", source: "https://archinect.com/damio/project/c-a-s-e-s-t-u-d-y-8-5", mats: ["paper", "wood"] },
 
       // 2017 (3)
-      { year: 2017, row: 0, img: "2017_aubreybauer_01.jpg", course: "ARCH 415", date: "Winter 2017", student: "@aubreybauer", matText: "Museum board", source: "https://www.instagram.com/p/BV5yOcyF_ns/", mats: ["paper"] },
+      { year: 2017, row: 0, img: "2017_aubreybauer_01.jpg", course: "ARCH 415", date: "Winter 2017", student: "@aubreybauer", matText: "Museum Board", source: "https://www.instagram.com/p/BV5yOcyF_ns/", mats: ["paper"] },
       { year: 2017, row: 1, img: "2017_Jena_01.jpg", course: "ARCH 414", date: "Spring 2017", student: "Jena Meeks and Joshua Nelson", matText: "Colored Mat Board, Museum Board", source: "https://archinect.com/features/article/150014679/at-ucla-s-year-end-reviews-a-diversity-of-impressive-student-work-makes-for-a-loud-rumble", mats: ["paper"] },
       { year: 2017, row: 2, img: "2017_Raoyang_01.jpg", course: "ARCH 414", date: "Spring 2017", student: "Raoyang Yang and Wen Wang", matText: "Museum Board, Basswood, Metal Mesh, PLA", source: "UCLA AUD Instagram (@uclaaud), June 14, 2017", mats: ["paper", "wood", "metal", "polymers"] },
 
       // 2018 (2)
-      { year: 2018, row: 0, img: "2018_01.jpg", course: "ARCH 414", date: "Spring 2018", student: "N/A", matText: "Museum board", source: "https://www.sohu.com/a/249465156_655396", mats: ["paper"] },
-      { year: 2018, row: 1, img: "2018_02.jpg", course: "ARCH 414", date: "Spring 2018", student: "N/A", matText: "White cardstock, museum board, and metal mesh", source: "https://www.sohu.com/a/249465156_655396", mats: ["paper", "metal"] },
+      { year: 2018, row: 0, img: "2018_01.jpg", course: "ARCH 414", date: "Spring 2018", student: "N/A", matText: "Museum Board", source: "https://www.sohu.com/a/249465156_655396", mats: ["paper"] },
+      { year: 2018, row: 1, img: "2018_02.jpg", course: "ARCH 414", date: "Spring 2018", student: "N/A", matText: "White Cardstock, Museum Board, Metal Mesh", source: "https://www.sohu.com/a/249465156_655396", mats: ["paper", "metal"] },
 
       // 2019 (1)
-      { year: 2019, row: 0, img: "2019_Jacob_01.jpg", course: "ARCH 414", date: "Winter 2019", student: "Jacob Sertich", matText: "Acrylic, 3D-printed components, and museum board", source: "https://www.instagram.com/p/BySzTqeAcwG/", mats: ["paper", "plastic", "polymers"] },
+      { year: 2019, row: 0, img: "2019_Jacob_01.jpg", course: "ARCH 414", date: "Winter 2019", student: "Jacob Sertich", matText: "Acrylic, 3D-Printed Components, Museum Board", source: "https://www.instagram.com/p/BySzTqeAcwG/", mats: ["paper", "plastic", "polymers"] },
 
       // 2023 (9)
-      { year: 2023, row: 0, img: "2023_Yitao_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Yitao Gu and Kinamee Rhodes", matText: "PLA, acrylic, and wood sheets", source: "https://aud.ucla.edu/student-work/archive/yitao-gu-and-kinamee-rhodes-fungus-among-us", mats: ["wood", "plastic", "polymers"] },
-      { year: 2023, row: 1, img: "2023_Yitao_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Yitao Gu and Kinamee Rhodes", matText: "PLA, acrylic, and wood sheets", source: "https://aud.ucla.edu/student-work/archive/yitao-gu-and-kinamee-rhodes-fungus-among-us", mats: ["wood", "plastic", "polymers"] },
-      { year: 2023, row: 2, img: "2023_Camille_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Camille Castillo, Qinyi Wu, and Zixin Wu", matText: "Wood strips, foam board, metallic paint, and PLA", source: "https://aud.ucla.edu/student-work/archive/camille-castillo-qinyi-wu-and-zixin-wu-s-tale-of-two-volumes", mats: ["wood", "metal", "foam", "polymers"] },
-      { year: 2023, row: 3, img: "2023_Riley_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Riley Hammond and Shan Tang", matText: "Iridescent film, mirrored acrylic, plastic film, PLA, and wood strips", source: "https://aud.ucla.edu/student-work/archive/hammond-tang-cds-spring2023", mats: ["paper", "wood", "plastic", "polymers"] },
-      { year: 2023, row: 4, img: "2023_Qing_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Qing Yin and MingXi Cao", matText: "Wood strips, PLA, fluorescent acrylic sheets, and plastic film", source: "https://issuu.com/wudiyinqing16/docs/port_new_career_fair6", mats: ["wood", "plastic", "foam", "polymers"] },
-      { year: 2023, row: 5, img: "2023_Qing_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Qing Yin and MingXi Cao", matText: "Wood strips, PLA, fluorescent acrylic sheets, and plastic film", source: "https://issuu.com/wudiyinqing16/docs/port_new_career_fair6", mats: ["wood", "plastic", "foam", "polymers"] },
-      { year: 2023, row: 6, img: "2023_Pingting_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, wood sheets, and thin plastic sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
-      { year: 2023, row: 7, img: "2023_Pingting_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, wood sheets, and thin plastic sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
-      { year: 2023, row: 8, img: "2023_Pingting_03.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, wood sheets, and thin plastic sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 0, img: "2023_Yitao_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Yitao Gu and Kinamee Rhodes", matText: "PLA, Acrylic, Wood Sheets", source: "https://aud.ucla.edu/student-work/archive/yitao-gu-and-kinamee-rhodes-fungus-among-us", mats: ["wood", "plastic", "polymers"] },
+      { year: 2023, row: 1, img: "2023_Yitao_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Yitao Gu and Kinamee Rhodes", matText: "PLA, Acrylic, Wood Sheets", source: "https://aud.ucla.edu/student-work/archive/yitao-gu-and-kinamee-rhodes-fungus-among-us", mats: ["wood", "plastic", "polymers"] },
+      { year: 2023, row: 2, img: "2023_Camille_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Camille Castillo, Qinyi Wu, and Zixin Wu", matText: "Wood Strips, Foam Board, Metallic Paint, PLA", source: "https://aud.ucla.edu/student-work/archive/camille-castillo-qinyi-wu-and-zixin-wu-s-tale-of-two-volumes", mats: ["wood", "metal", "foam", "polymers"] },
+      { year: 2023, row: 3, img: "2023_Riley_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Riley Hammond and Shan Tang", matText: "Iridescent Film, Mirrored Acrylic, Plastic Film, PLA, Wood Strips", source: "https://aud.ucla.edu/student-work/archive/hammond-tang-cds-spring2023", mats: ["paper", "wood", "plastic", "polymers"] },
+      { year: 2023, row: 4, img: "2023_Qing_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Qing Yin and MingXi Cao", matText: "Wood Strips, PLA, Fluorescent Acrylic Sheets, Plastic Film", source: "https://issuu.com/wudiyinqing16/docs/port_new_career_fair6", mats: ["wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 5, img: "2023_Qing_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Qing Yin and MingXi Cao", matText: "Wood Strips, PLA, Fluorescent Acrylic Sheets, Plastic Film", source: "https://issuu.com/wudiyinqing16/docs/port_new_career_fair6", mats: ["wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 6, img: "2023_Pingting_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, Wood Sheets, Thin Plastic Sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 7, img: "2023_Pingting_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, Wood Sheets, Thin Plastic Sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 8, img: "2023_Pingting_03.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, Wood Sheets, Thin Plastic Sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
 
       // 2024 (5)
       { year: 2024, row: 0, img: "2024_Peiyin_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["polymers"] },
-      { year: 2024, row: 1, img: "2024_Peiyin_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA, wood sheets", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["wood", "polymers"] },
-      { year: 2024, row: 2, img: "2024_Peiyin_03.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA, wood sheets", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["wood", "polymers"] },
-      { year: 2024, row: 3, img: "2024_HoiXenPei_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Hoi Xen Pei and Mengru Zhao", matText: "PLA, wood sheets, and foam board", source: "https://issuu.com/xenpaper/docs/selected_works", mats: ["wood", "foam", "polymers"] },
-      { year: 2024, row: 4, img: "2024_HoiXenPei_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Hoi Xen Pei and Mengru Zhao", matText: "PLA, wood sheets, and foam board", source: "https://issuu.com/xenpaper/docs/selected_works", mats: ["wood", "foam", "polymers"] },
+      { year: 2024, row: 1, img: "2024_Peiyin_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA, Wood Sheets", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["wood", "polymers"] },
+      { year: 2024, row: 2, img: "2024_Peiyin_03.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA, Wood Sheets", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["wood", "polymers"] },
+      { year: 2024, row: 3, img: "2024_HoiXenPei_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Hoi Xen Pei and Mengru Zhao", matText: "PLA, Wood Sheets, Foam Board", source: "https://issuu.com/xenpaper/docs/selected_works", mats: ["wood", "foam", "polymers"] },
+      { year: 2024, row: 4, img: "2024_HoiXenPei_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Hoi Xen Pei and Mengru Zhao", matText: "PLA, Wood Sheets, Foam Board", source: "https://issuu.com/xenpaper/docs/selected_works", mats: ["wood", "foam", "polymers"] },
 
       // 2025 (2)
-      { year: 2025, row: 0, img: "2025_Emalee_01.jpg", course: "ARCH 414", date: "Winter 2025", student: "Emalee Davison and Nabil Davison", matText: "PLA, birch plywood, metal mesh and acrylic", source: "https://issuu.com/nabildavidson/docs/emalee_davidson_portfolio_202", mats: ["wood", "metal", "plastic", "foam", "polymers"] },
-      { year: 2025, row: 1, img: "2025_Emalee_02.jpg", course: "ARCH 414", date: "Winter 2025", student: "Emalee Davison and Nabil Davison", matText: "PLA, birch plywood, metal mesh and acrylic", source: "https://issuu.com/nabildavidson/docs/emalee_davidson_portfolio_202", mats: ["wood", "metal", "plastic", "foam", "polymers"] },
+      { year: 2025, row: 0, img: "2025_Emalee_01.jpg", course: "ARCH 414", date: "Winter 2025", student: "Emalee Davison and Nabil Davison", matText: "PLA, Birch Plywood, Metal Mesh, Acrylic", source: "https://issuu.com/nabildavidson/docs/emalee_davidson_portfolio_202", mats: ["wood", "metal", "plastic", "foam", "polymers"] },
+      { year: 2025, row: 1, img: "2025_Emalee_02.jpg", course: "ARCH 414", date: "Winter 2025", student: "Emalee Davison and Nabil Davison", matText: "PLA, Birch Plywood, Metal Mesh, Acrylic", source: "https://issuu.com/nabildavidson/docs/emalee_davidson_portfolio_202", mats: ["wood", "metal", "plastic", "foam", "polymers"] },
 
       // 2026 (1)
-      { year: 2026, row: 0, img: "2026_JoanneShirui_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2026", student: "Joanne Liang and Shirui Zhu", matText: "PLA, PETG, plywood, model-making cardstock, and wood sheets", source: "Photograph by the author", mats: ["paper", "wood", "plastic", "polymers"] }
+      { year: 2026, row: 0, img: "2026_JoanneShirui_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2026", student: "Joanne Liang and Shirui Zhu", matText: "PLA, PETG, Plywood, Model-Making Cardstock, Wood Sheets", source: "Photograph by the author", mats: ["paper", "wood", "plastic", "polymers"] }
     ];
 
     const ACTIVE_YEARS = new Set(RECORDS.map((r) => r.year));
@@ -980,14 +980,14 @@
         el.style.width = `${totalW}px`;
         el.style.height = `${totalH}px`;
 
-        photo.style.width = `${isFramed ? photoSize - 1 : photoSize}px`;
-        photo.style.height = `${isFramed ? photoSize - 2 : photoSize}px`;
+        photo.style.width = `${isFramed ? photoSize - 3 : photoSize}px`;
+        photo.style.height = `${isFramed ? photoSize - 4 : photoSize}px`;
 
         if (!isFramed) {
           slip.style.display = "none";
         } else {
           slip.style.display = "flex";
-          slip.style.height = `${photoSize - 2}px`;
+          slip.style.height = `${photoSize - 4}px`;
         }
       });
 
