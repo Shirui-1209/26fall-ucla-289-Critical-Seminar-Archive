@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inria+Serif:wght@400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inria+Serif:wght@400&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -20,11 +20,13 @@
 
     :root {
       --bg: #ffffff;
-      --ink: #1a1a1a;
+      --ink: #222222;
       --black: #000000;
       --muted: #888888;
-      --hairline: #dcdcdc;
-      --mat-bg: #f6f5f3;
+      --hairline: #dcdbd8;
+      --card-paper: #f6f5f3;
+      --margin-x: 67px;
+      --header-top: 53px;
       --serif: "Abhaya Libre", Georgia, serif;
       --tick-serif: "Inria Serif", Georgia, serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -40,22 +42,11 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    .stage-wrap {
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg);
-      overflow: hidden;
-    }
-
     .stage {
       position: relative;
-      width: 1280px;
-      height: 832px;
+      width: 100vw;
+      height: 100vh;
       background: var(--bg);
-      flex-shrink: 0;
       overflow: hidden;
       cursor: default;
       user-select: none;
@@ -74,7 +65,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 1280px;
+      width: 100%;
       height: 196px;
       background: var(--bg);
       z-index: 20;
@@ -84,10 +75,10 @@
     /* Locked Header (0px shift across all zoom states) */
     .site-title {
       position: absolute;
-      left: 66px;
-      top: 55px;
+      left: var(--margin-x);
+      top: var(--header-top);
       font-family: var(--serif);
-      font-size: 36px;
+      font-size: clamp(28px, 2.6vw, 40px);
       line-height: 1.16;
       color: var(--black);
       z-index: 25;
@@ -104,11 +95,11 @@
       font-weight: 400;
     }
 
-    /* Top-right vertical stack right-aligned flush with timeline end (x: 1211px) */
+    /* Top-right vertical stack right-aligned flush with timeline end */
     .material-nav {
       position: absolute;
-      right: 69px;
-      top: 58px;
+      right: var(--margin-x);
+      top: calc(var(--header-top) + 3px);
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -161,7 +152,7 @@
       position: absolute;
       left: 0;
       top: 196px;
-      width: 1280px;
+      width: 100%;
       background: var(--bg);
       z-index: 14;
       pointer-events: none;
@@ -265,8 +256,15 @@
     }
 
     .record-card.is-framed {
-      background: var(--bg);
+      background-color: var(--card-paper);
+      background-image: url("paper-texture.jpg");
+      background-size: 320px 320px;
+      background-repeat: repeat;
       border: 1px solid var(--ink);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.09),
+        0 4px 10px -2px rgba(0, 0, 0, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.42);
       cursor: inherit;
     }
 
@@ -283,14 +281,14 @@
       opacity: 0.35;
     }
 
-    /* Left Image Pane (20x20 -> 260x260) */
+    /* Left Image Pane */
     .card-photo {
       position: relative;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f3f2ef;
+      background: #f6f5f3;
       overflow: hidden;
     }
 
@@ -304,12 +302,13 @@
 
     .record-card.is-framed .card-photo {
       border-right: 1px solid var(--ink);
-      background: var(--mat-bg);
+      background: transparent;
       padding: 10px;
     }
 
     .record-card.is-framed .card-photo img {
       object-fit: contain;
+      mix-blend-mode: multiply;
     }
 
     .stage:not(.is-zoomed) .record-card:hover .card-photo {
@@ -320,7 +319,7 @@
     .card-slip {
       width: 267px;
       flex-shrink: 0;
-      background: var(--bg);
+      background: transparent;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -345,38 +344,38 @@
     }
 
     .slip-course {
-      flex: 1;
+      flex: 0 0 112px;
       display: flex;
       align-items: center;
-      padding: 0 11px;
+      padding: 0 10px 0 12px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--black);
       white-space: nowrap;
     }
 
     .slip-date {
-      flex: 0 0 auto;
-      min-width: 92px;
-      padding: 0 10px;
+      flex: 1;
+      min-width: 0;
+      padding: 0 8px 0 12px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       border-left: 1px solid var(--ink);
       font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.05em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--ink);
+      color: var(--black);
       white-space: nowrap;
     }
 
     .slip-row-student {
-      flex: 0 0 23%;
-      padding: 6px 12px 4px 12px;
+      flex: 0 0 24%;
+      padding: 5px 12px 4px 12px;
       border-bottom: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
@@ -396,25 +395,19 @@
     }
 
     .slip-student-val {
-      font-family: var(--serif);
-      font-size: 16.5px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
-      line-height: 19px;
+      line-height: 14px;
       color: var(--black);
       overflow: hidden;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
     }
 
-    .slip-student-val.is-long {
-      font-size: 12px;
-      line-height: 14.5px;
-      -webkit-line-clamp: 3;
-    }
-
     .slip-row-materials {
-      flex: 0 0 38%;
+      flex: 0 0 37%;
       padding: 7px 12px 5px 12px;
       border-bottom: 1px solid var(--hairline);
       display: flex;
@@ -425,7 +418,7 @@
     .slip-mat-val {
       font-family: var(--mono);
       font-size: 9.5px;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 14px;
       color: #111111;
     }
@@ -441,13 +434,14 @@
     .slip-src-val {
       font-family: var(--mono);
       font-size: 8.5px;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 12.5px;
-      color: #444444;
+      color: #1a1a1a;
     }
 
     .slip-link {
       color: #1a1a1a;
+      font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 2px;
       word-break: break-all;
@@ -460,35 +454,31 @@
   </style>
 </head>
 <body>
-  <div class="stage-wrap">
-    <main class="stage" id="stage" aria-label="UCLA M.Arch 414 Studios Material Occurrences Archive">
-      <div class="header-mask"></div>
-      <div class="axis-band-bg" id="axis-band-bg"></div>
+  <main class="stage" id="stage" aria-label="UCLA M.Arch 414 Studios Material Occurrences Archive">
+    <div class="header-mask" id="header-mask"></div>
+    <div class="axis-band-bg" id="axis-band-bg"></div>
 
-      <h1 class="site-title">
-        <span class="title-strong">UCLA M.Arch 414 STUDIOS</span>
-        <span class="title-sub">Material Occurrences | 1977–2026</span>
-      </h1>
+    <h1 class="site-title">
+      <span class="title-strong">UCLA M.Arch 414 STUDIOS</span>
+      <span class="title-sub">Material Occurrences | 1977–2026</span>
+    </h1>
 
-      <nav class="material-nav" id="material-nav" aria-label="Filter by Material"></nav>
+    <nav class="material-nav" id="material-nav" aria-label="Filter by Material"></nav>
 
-      <section class="timeline-spine" aria-hidden="true">
-        <div class="axis-dot" id="axis-dot"></div>
-        <div class="axis-line" id="axis-line"></div>
-        <div class="axis-readout" id="axis-readout"></div>
-        <div id="ticks-container"></div>
-        <div id="years-container"></div>
-      </section>
+    <section class="timeline-spine" aria-hidden="true">
+      <div class="axis-dot" id="axis-dot"></div>
+      <div class="axis-line" id="axis-line"></div>
+      <div class="axis-readout" id="axis-readout"></div>
+      <div id="ticks-container"></div>
+      <div id="years-container"></div>
+    </section>
 
-      <section class="cards-layer" id="cards-layer" aria-label="Model Records Timeline"></section>
-    </main>
-  </div>
+    <section class="cards-layer" id="cards-layer" aria-label="Model Records Timeline"></section>
+  </main>
 
   <script>
     const START_YEAR = 1977;
     const END_YEAR = 2026;
-    const BASE_ORIGIN_X = 101;
-    const BASE_STEP = 22;
 
     const CARD_PHOTO_ZOOM = 260;
     const CARD_SLIP_INNER_W = 267;
@@ -594,6 +584,7 @@
     const ACTIVE_YEARS = new Set(RECORDS.map((r) => r.year));
 
     const stage = document.getElementById("stage");
+    const headerMask = document.getElementById("header-mask");
     const navEl = document.getElementById("material-nav");
     const ticksEl = document.getElementById("ticks-container");
     const yearsEl = document.getElementById("years-container");
@@ -664,7 +655,7 @@
       yearLabelEls.set(yr, lbl);
     }
 
-    // 3. Build 48 morphing record cards with real 1000px images + printed specimen slips
+    // 3. Build 50 morphing record cards with real 1000px images + printed specimen slips
     const cardEntries = [];
     let hoveredRecord = null;
 
@@ -685,7 +676,6 @@
       const slip = document.createElement("div");
       slip.className = "card-slip";
 
-      const isLongStudent = rec.student.length > 30;
       const isUrlSource = /^https?:\/\//i.test(rec.source);
       const sourceHtml = isUrlSource
         ? `<a class="slip-link" href="${escapeHtml(rec.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rec.source)}</a>`
@@ -698,7 +688,7 @@
         </div>
         <div class="slip-row-student">
           <span class="slip-key slip-ink">${rec.student ? "STUDENT" : ""}</span>
-          <div class="slip-student-val slip-ink${isLongStudent ? " is-long" : ""}">${escapeHtml(rec.student)}</div>
+          <div class="slip-student-val slip-ink">${escapeHtml(rec.student)}</div>
         </div>
         <div class="slip-row-materials">
           <span class="slip-key slip-ink">${rec.matText ? "MODEL MATERIALS" : ""}</span>
@@ -732,7 +722,7 @@
       card.addEventListener("dblclick", (e) => {
         e.stopPropagation();
         if (targetZoomT < 0.8) {
-          focusYearAtZoom(rec.year, 1, 128);
+          focusYearAtZoom(rec.year, 1, layout.marginX);
         } else {
           resetOverview();
         }
@@ -747,10 +737,52 @@
       });
     });
 
-    // 4. Continuous 3-Stage Semantic Zoom & Pan Engine
-    //    Stage 1 (0.00 - 0.62): Photo grows smoothly, zero slip frame
-    //    Stage 2 (0.62 - 0.92): Blank printed grid skeleton sweeps open (text strictly hidden)
-    //    Stage 3 (0.92 - 1.00): Frame is 100% open -> text inks in cleanly (110ms)
+    // 4. Dynamic Fluid Full-Viewport Metrics (100vw x 100vh)
+    let layout = null;
+
+    function computeLayout() {
+      const vw = Math.max(760, window.innerWidth);
+      const vh = Math.max(520, window.innerHeight);
+
+      const marginX = Math.round(Math.max(40, Math.min(96, vw * 0.052)));
+      const headerTop = Math.round(Math.max(36, Math.min(64, vh * 0.064)));
+
+      stage.style.setProperty("--margin-x", `${marginX}px`);
+      stage.style.setProperty("--header-top", `${headerTop}px`);
+
+      const navBottom = navEl.getBoundingClientRect().bottom;
+      const headerBottom = Math.ceil((navBottom > 0 ? navBottom : headerTop + 136) + 10);
+
+      const innerW = vw - 2 * marginX;
+      const axisPad = Math.round(Math.max(24, Math.min(48, innerW * 0.028)));
+      const baseOriginX = marginX + axisPad;
+      const baseEndX = (vw - marginX) - axisPad;
+      const baseStep = (baseEndX - baseOriginX) / (END_YEAR - START_YEAR);
+
+      const baseAxisY = Math.round(Math.max(headerBottom + 72, vh * 0.45));
+      const availBelow = vh - baseAxisY - 56;
+      const baseThumb = Math.max(14, Math.min(34, Math.floor(baseStep - 2), Math.floor(availBelow / 9) - 3));
+      const baseRowStep = baseThumb + Math.max(2, Math.min(4, Math.round(baseThumb * 0.12)));
+
+      const zoomAxisY = Math.round(Math.max(headerBottom + 36, Math.min(264, vh * 0.27)));
+
+      layout = {
+        vw,
+        vh,
+        marginX,
+        headerTop,
+        headerBottom,
+        baseOriginX,
+        baseEndX,
+        baseStep,
+        baseAxisY,
+        baseThumb,
+        baseRowStep,
+        zoomAxisY
+      };
+    }
+
+    // 5. Continuous 3-Stage Semantic Zoom & Pan Engine
     let zoomT = 0;
     let targetZoomT = 0;
     let panX = 0;
@@ -765,7 +797,7 @@
       const widths = [];
       for (let yr = START_YEAR; yr <= END_YEAR; yr++) {
         const endW = ACTIVE_YEARS.has(yr) ? YEAR_COL_ZOOM_W : EMPTY_COL_ZOOM_W;
-        widths.push(BASE_STEP + (endW - BASE_STEP) * t);
+        widths.push(layout.baseStep + (endW - layout.baseStep) * t);
       }
       return widths;
     }
@@ -773,7 +805,7 @@
     function computeYearPositions(t) {
       const widths = getYearWidths(t);
       const xs = new Map();
-      let cur = BASE_ORIGIN_X;
+      let cur = layout.baseOriginX;
       for (let i = 0; i < widths.length; i++) {
         xs.set(START_YEAR + i, cur);
         if (i < widths.length - 1) cur += widths[i];
@@ -806,22 +838,22 @@
     function clampPans(t, px, py) {
       if (t <= 0.002) return { px: 0, py: 0 };
       const { xs } = computeYearPositions(t);
-      const minX = 1280 - (xs.get(END_YEAR) + CARD_TOTAL_W + 64);
-      const maxX = 128 - xs.get(START_YEAR);
+      const minX = layout.vw - (xs.get(END_YEAR) + CARD_TOTAL_W + layout.marginX);
+      const maxX = layout.marginX - xs.get(START_YEAR);
       const clampedX = Math.max(minX, Math.min(maxX, px));
 
-      const rowStep = 22 + (284 - 22) * t;
-      const cardH = 20 + (CARD_PHOTO_ZOOM - 20) * t;
-      const axisY = 376 - 140 * t;
+      const rowStep = layout.baseRowStep + (284 - layout.baseRowStep) * t;
+      const cardH = layout.baseThumb + (CARD_PHOTO_ZOOM - layout.baseThumb) * t;
+      const axisY = layout.baseAxisY + (layout.zoomAxisY - layout.baseAxisY) * t;
       const startY = axisY + (32 + 6 * t);
       const maxStackBottom = startY + 8 * rowStep + cardH + 40;
-      const minY = Math.min(0, 832 - maxStackBottom);
+      const minY = Math.min(0, layout.vh - maxStackBottom);
       const clampedY = Math.max(minY, Math.min(0, py));
 
       return { px: clampedX, py: clampedY };
     }
 
-    function focusYearAtZoom(year, nextT, desiredScreenX = 128) {
+    function focusYearAtZoom(year, nextT, desiredScreenX = layout.marginX) {
       lerpRate = 0.12;
       targetZoomT = nextT;
       const { xs } = computeYearPositions(nextT);
@@ -846,7 +878,7 @@
         return;
       }
       const { xs } = computeYearPositions(zoomT);
-      const axisY = 376 - 140 * zoomT;
+      const axisY = layout.baseAxisY + (layout.zoomAxisY - layout.baseAxisY) * zoomT;
       axisReadout.textContent = String(hoveredRecord.year);
       axisReadout.style.left = `${xs.get(hoveredRecord.year) + panX}px`;
       axisReadout.style.top = `${axisY - 32}px`;
@@ -859,19 +891,22 @@
 
       stage.classList.toggle("is-zoomed", t > 0.08);
 
-      // Axis geometry glides cleanly from y=376 (overview) -> y=236 (zoomed viewport)
-      const axisY = 376 - 140 * t;
-      axisBandBg.style.height = `${Math.max(0, axisY - 196 + 26)}px`;
+      headerMask.style.height = `${layout.headerBottom}px`;
 
-      const dotScreenX = (BASE_ORIGIN_X - 34) + panX;
+      const axisY = layout.baseAxisY + (layout.zoomAxisY - layout.baseAxisY) * t;
+      axisBandBg.style.top = `${layout.headerBottom}px`;
+      axisBandBg.style.height = `${Math.max(0, axisY - layout.headerBottom + 26)}px`;
+
+      const dotScreenX = (layout.marginX - 2) + panX;
       axisDot.style.left = `${dotScreenX}px`;
       axisDot.style.top = `${axisY}px`;
       axisDot.style.opacity = String(Math.max(0, 1 - t * 2.5));
 
-      const lineStart = (BASE_ORIGIN_X - 32) + panX;
-      const lineEnd = (totalEnd + 32 + CARD_TOTAL_W * t) + panX;
+      const lineStart = layout.marginX + panX;
+      const lineEnd = (layout.vw - layout.marginX) + panX;
+      const zoomedEnd = (totalEnd + 32 + CARD_TOTAL_W) + panX;
       const visibleLeft = t < 0.01 ? lineStart : Math.min(0, lineStart);
-      const visibleRight = t < 0.01 ? lineEnd : Math.max(1280, lineEnd);
+      const visibleRight = t < 0.01 ? lineEnd : Math.max(layout.vw, zoomedEnd);
       axisLine.style.left = `${visibleLeft}px`;
       axisLine.style.top = `${axisY}px`;
       axisLine.style.width = `${visibleRight - visibleLeft}px`;
@@ -887,28 +922,28 @@
         tick.style.left = `${sx}px`;
         tick.style.top = `${axisY - h}px`;
         tick.style.height = `${h}px`;
-        tick.style.display = sx < -40 || sx > 1320 ? "none" : "block";
+        tick.style.display = sx < -40 || sx > layout.vw + 40 ? "none" : "block";
 
         const lbl = yearLabelEls.get(yr);
         lbl.style.left = `${sx}px`;
         lbl.style.top = `${axisY + 11}px`;
         if (isMajor) {
-          lbl.style.display = sx < -40 || sx > 1320 ? "none" : "block";
+          lbl.style.display = sx < -40 || sx > layout.vw + 40 ? "none" : "block";
           lbl.style.opacity = "1";
         } else if (isActiveYr) {
           const op = Math.max(0, Math.min(1, (t - 0.35) / 0.35));
-          lbl.style.display = op > 0.02 && sx > -40 && sx < 1320 ? "block" : "none";
+          lbl.style.display = op > 0.02 && sx > -40 && sx < layout.vw + 40 ? "block" : "none";
           lbl.style.opacity = String(op);
         } else {
           const op = Math.max(0, Math.min(1, (t - 0.65) / 0.35));
-          lbl.style.display = op > 0.02 && sx > -40 && sx < 1320 ? "block" : "none";
+          lbl.style.display = op > 0.02 && sx > -40 && sx < layout.vw + 40 ? "block" : "none";
           lbl.style.opacity = String(op);
         }
       }
 
       // 3-Stage Cards Geometry:
-      // Stage 1: t < 0.62 -> photo grows alone (20 -> 168.8px)
-      // Stage 2: 0.62 <= t < 0.92 -> empty printed grid frame expands (0 -> 267px), text opacity: 0
+      // Stage 1: t < 0.62 -> photo grows alone
+      // Stage 2: 0.62 <= t < 0.92 -> empty printed grid frame expands, text opacity: 0
       // Stage 3: t >= 0.92 (hysteresis < 0.90) -> full frame open -> text inks in crisply
       if (!isInked && t >= 0.92) {
         isInked = true;
@@ -916,8 +951,8 @@
         isInked = false;
       }
 
-      const photoSize = 20 + (CARD_PHOTO_ZOOM - 20) * t;
-      const rowStep = 22 + (284 - 22) * t;
+      const photoSize = layout.baseThumb + (CARD_PHOTO_ZOOM - layout.baseThumb) * t;
+      const rowStep = layout.baseRowStep + (284 - layout.baseRowStep) * t;
       const cardsStartY = axisY + (32 + 6 * t);
       const isFramed = t >= 0.62;
       const slipReveal = isFramed ? Math.max(0, Math.min(1, (t - 0.62) / 0.30)) : 0;
@@ -926,13 +961,13 @@
       cardEntries.forEach((entry) => {
         const { el, photo, slip, rec } = entry;
         const anchorX = xs.get(rec.year) + panX;
-        const leftX = anchorX - 10 * (1 - t);
+        const leftX = anchorX - (layout.baseThumb / 2) * (1 - t);
         const topY = cardsStartY + rec.row * rowStep + panY;
 
         const totalW = isFramed ? photoSize + slipWidth + 1 : photoSize;
         const totalH = photoSize;
 
-        if (leftX + totalW < -60 || leftX > 1340 || topY + totalH < 180 || topY > 880) {
+        if (leftX + totalW < -60 || leftX > layout.vw + 60 || topY + totalH < layout.headerBottom - 20 || topY > layout.vh + 60) {
           el.style.display = "none";
           return;
         }
@@ -985,12 +1020,10 @@
     stage.addEventListener("wheel", (e) => {
       e.preventDefault();
       lerpRate = 0.22;
-      const rect = stage.getBoundingClientRect();
-      const scale = rect.width / 1280;
-      const cursorX = (e.clientX - rect.left) / scale;
+      const cursorX = e.clientX;
 
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.8 && targetZoomT > 0.02) {
-        const { px, py } = clampPans(targetZoomT, targetPanX - e.deltaX / scale, targetPanY);
+        const { px, py } = clampPans(targetZoomT, targetPanX - e.deltaX, targetPanY);
         targetPanX = px;
         targetPanY = py;
         scheduleRender();
@@ -1024,22 +1057,19 @@
     stage.addEventListener("mousedown", (e) => {
       if (e.button !== 0 || e.target.closest(".mat-btn") || e.target.closest(".slip-link")) return;
       if (targetZoomT <= 0.05) return;
-      const rect = stage.getBoundingClientRect();
-      const scale = rect.width / 1280;
       dragState = {
         startX: e.clientX,
         startY: e.clientY,
         origPanX: targetPanX,
-        origPanY: targetPanY,
-        scale
+        origPanY: targetPanY
       };
       stage.classList.add("is-dragging");
     });
 
     window.addEventListener("mousemove", (e) => {
       if (!dragState) return;
-      const dx = (e.clientX - dragState.startX) / dragState.scale;
-      const dy = (e.clientY - dragState.startY) / dragState.scale;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
       const { px, py } = clampPans(targetZoomT, dragState.origPanX + dx, dragState.origPanY + dy);
       targetPanX = px;
       targetPanY = py;
@@ -1061,7 +1091,7 @@
       if (targetZoomT > 0.05) resetOverview();
     });
 
-    // 5. Filter State (works seamlessly at all zoom levels)
+    // 6. Filter State (works seamlessly at all zoom levels)
     function applyFilterState() {
       const activeMat = hoveredMat || lockedMat;
       stage.classList.toggle("is-filtering", Boolean(activeMat));
@@ -1158,16 +1188,19 @@
       }
     });
 
-    // Responsive stage scaling on narrower viewports
-    function fitStage() {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const scale = Math.min(vw / 1280, vh / 832, 1);
-      stage.style.transform = scale < 1 ? `scale(${scale})` : "";
-    }
+    // Recompute fluid layout cleanly on window resize
+    window.addEventListener("resize", () => {
+      computeLayout();
+      const clampedTarget = clampPans(targetZoomT, targetPanX, targetPanY);
+      targetPanX = clampedTarget.px;
+      targetPanY = clampedTarget.py;
+      const clampedCurrent = clampPans(zoomT, panX, panY);
+      panX = clampedCurrent.px;
+      panY = clampedCurrent.py;
+      renderFrame();
+    });
 
-    window.addEventListener("resize", fitStage);
-    fitStage();
+    computeLayout();
     renderFrame();
   </script>
 </body>
