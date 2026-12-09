@@ -1,35 +1,1174 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UCLA Model Archive</title>
-<link rel="stylesheet" href="styles.css">
-<script src="data.js" defer></script>
-<script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCLA M.Arch 414 STUDIOS — Material Occurrences | 1977–2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inria+Serif:wght@400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --ink: #1a1a1a;
+      --black: #000000;
+      --muted: #888888;
+      --hairline: #dcdcdc;
+      --mat-bg: #f6f5f3;
+      --serif: "Abhaya Libre", Georgia, serif;
+      --tick-serif: "Inria Serif", Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .stage-wrap {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: 1280px;
+      height: 832px;
+      background: var(--bg);
+      flex-shrink: 0;
+      overflow: hidden;
+      cursor: default;
+      user-select: none;
+    }
+
+    .stage.is-zoomed {
+      cursor: grab;
+    }
+
+    .stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Solid white header guard so vertically scrolled zoomed cards never overlap title/nav */
+    .header-mask {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 196px;
+      background: var(--bg);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Locked Header (0px shift across all zoom states) */
+    .site-title {
+      position: absolute;
+      left: 66px;
+      top: 55px;
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 1.16;
+      color: var(--black);
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .site-title .title-strong {
+      display: block;
+      font-weight: 700;
+    }
+
+    .site-title .title-sub {
+      display: block;
+      font-weight: 400;
+    }
+
+    /* Top-right vertical stack right-aligned flush with timeline end (x: 1211px) */
+    .material-nav {
+      position: absolute;
+      right: 69px;
+      top: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      z-index: 25;
+    }
+
+    .mat-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0 0 3px 0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      text-align: right;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .mat-btn:hover {
+      color: var(--ink);
+    }
+
+    .mat-btn.is-active {
+      color: var(--black);
+      font-weight: 500;
+      border-bottom-color: var(--black);
+    }
+
+    .mat-btn:focus-visible {
+      outline: 1px solid var(--black);
+      outline-offset: 4px;
+    }
+
+    /* Timeline Viewport Layer */
+    .timeline-spine {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .axis-band-bg {
+      position: absolute;
+      left: 0;
+      top: 196px;
+      width: 1280px;
+      background: var(--bg);
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    .axis-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--black);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .axis-line {
+      position: absolute;
+      height: 1px;
+      background: #9e9e9e;
+    }
+
+    .tick {
+      position: absolute;
+      width: 1px;
+      background: #777777;
+      transition: background-color 130ms ease-out;
+    }
+
+    .tick.is-major {
+      width: 1.5px;
+      background: var(--black);
+    }
+
+    .tick.is-dimmed {
+      background: #d8d8d8;
+    }
+
+    .tick.is-lit {
+      background: #111111;
+    }
+
+    .tick.is-major.is-lit {
+      background: var(--black);
+    }
+
+    .year-label {
+      position: absolute;
+      width: 34px;
+      font-family: var(--tick-serif);
+      font-size: 10px;
+      line-height: 12px;
+      color: var(--black);
+      text-align: center;
+      transform: translateX(-50%);
+      transition: color 130ms ease-out, opacity 120ms ease-out;
+    }
+
+    .year-label.is-dimmed {
+      color: #bdbdbd;
+    }
+
+    .year-label.is-empty-zoom {
+      color: #9e9e9e;
+    }
+
+    /* Crisp year readout pinned directly above the hovered tick at 1x */
+    .axis-readout {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--black);
+      background: var(--bg);
+      padding: 1px 3px;
+      transform: translateX(-50%);
+      display: none;
+      pointer-events: none;
+    }
+
+    .axis-readout.is-visible {
+      display: block;
+    }
+
+    /* Cards Layer */
+    .cards-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .record-card {
+      position: absolute;
+      display: flex;
+      align-items: stretch;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 140ms ease-out, filter 140ms ease-out;
+    }
+
+    .record-card.is-framed {
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      cursor: inherit;
+    }
+
+    .stage.is-filtering .record-card.is-match {
+      opacity: 1;
+    }
+
+    .stage.is-filtering .record-card.is-muted {
+      opacity: 0.11;
+      filter: grayscale(100%);
+    }
+
+    .stage.is-filtering .record-card.is-muted:hover {
+      opacity: 0.35;
+    }
+
+    /* Left Image Pane (20x20 -> 260x260) */
+    .card-photo {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f2ef;
+      overflow: hidden;
+    }
+
+    .card-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .record-card.is-framed .card-photo {
+      border-right: 1px solid var(--ink);
+      background: var(--mat-bg);
+      padding: 10px;
+    }
+
+    .record-card.is-framed .card-photo img {
+      object-fit: contain;
+    }
+
+    .stage:not(.is-zoomed) .record-card:hover .card-photo {
+      transform: scale(1.16);
+    }
+
+    /* Right Printed Specimen Slip (267 x 258 inner inside 1px outer frame) */
+    .card-slip {
+      width: 267px;
+      flex-shrink: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Stage 2 vs Stage 3: Grid lines stay crisp while text waits until frame is fully open */
+    .slip-ink {
+      opacity: 0;
+      transition: opacity 70ms ease-in;
+    }
+
+    .record-card.is-inked .slip-ink {
+      opacity: 1;
+      transition: opacity 110ms ease-out;
+    }
+
+    .slip-row-header {
+      flex: 0 0 14%;
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .slip-course {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      white-space: nowrap;
+    }
+
+    .slip-date {
+      flex: 0 0 auto;
+      min-width: 92px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .slip-row-student {
+      flex: 0 0 23%;
+      padding: 6px 12px 4px 12px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slip-key {
+      display: block;
+      font-family: var(--mono);
+      font-size: 7.5px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      line-height: 10px;
+      color: #666666;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .slip-student-val {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 19px;
+      color: var(--black);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .slip-student-val.is-long {
+      font-size: 12px;
+      line-height: 14.5px;
+      -webkit-line-clamp: 3;
+    }
+
+    .slip-row-materials {
+      flex: 0 0 38%;
+      padding: 7px 12px 5px 12px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .slip-mat-val {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 400;
+      line-height: 14px;
+      color: #111111;
+    }
+
+    .slip-row-source {
+      flex: 1;
+      padding: 7px 12px 5px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .slip-src-val {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 400;
+      line-height: 12.5px;
+      color: #444444;
+    }
+
+    .slip-link {
+      color: #1a1a1a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+      cursor: pointer;
+    }
+
+    .slip-link:hover {
+      color: var(--black);
+    }
+  </style>
 </head>
 <body>
-<header class="intro">
- <div class="range" id="range"></div>
- <h1 id="title"></h1>
- <p id="introduction"></p>
-</header>
-<main>
- <section id="viewport" aria-label="Model archive timeline. Drag horizontally, or use the left and right arrow keys." tabindex="0">
-  <div id="canvas"><div id="axis"></div><div id="lanes"></div><div id="materials" aria-label="Material information"></div></div>
- </section>
- <footer><span>Scroll or drag to explore</span><span>Hover to preview · Click to keep open</span></footer>
-</main>
-<aside id="preview" aria-label="Project details" hidden>
- <div class="photo-stage"><img id="preview-image" alt=""><div id="photo-controls" hidden><button id="previous-photo" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5"/></svg></button><button id="next-photo" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6.5 4.5 3.5 3.5-3.5 3.5"/></svg></button></div></div><div id="preview-thumbnails" aria-label="Project photos" hidden></div>
- <div class="preview-content">
-  <div class="preview-meta"><span id="preview-dot"></span><span id="preview-year"></span></div>
-  <h2 id="preview-title"></h2>
-  <dl id="preview-fields"></dl>
-  <p id="preview-description"></p>
-  <div class="preview-source"><a id="preview-link" target="_blank" rel="noopener noreferrer">View source</a><span id="empty-source">Source not added</span></div>
- </div>
- <button id="close-preview" aria-label="Close project details">×</button>
-</aside>
+  <div class="stage-wrap">
+    <main class="stage" id="stage" aria-label="UCLA M.Arch 414 Studios Material Occurrences Archive">
+      <div class="header-mask"></div>
+      <div class="axis-band-bg" id="axis-band-bg"></div>
+
+      <h1 class="site-title">
+        <span class="title-strong">UCLA M.Arch 414 STUDIOS</span>
+        <span class="title-sub">Material Occurrences | 1977–2026</span>
+      </h1>
+
+      <nav class="material-nav" id="material-nav" aria-label="Filter by Material"></nav>
+
+      <section class="timeline-spine" aria-hidden="true">
+        <div class="axis-dot" id="axis-dot"></div>
+        <div class="axis-line" id="axis-line"></div>
+        <div class="axis-readout" id="axis-readout"></div>
+        <div id="ticks-container"></div>
+        <div id="years-container"></div>
+      </section>
+
+      <section class="cards-layer" id="cards-layer" aria-label="Model Records Timeline"></section>
+    </main>
+  </div>
+
+  <script>
+    const START_YEAR = 1977;
+    const END_YEAR = 2026;
+    const BASE_ORIGIN_X = 101;
+    const BASE_STEP = 22;
+
+    const CARD_PHOTO_ZOOM = 260;
+    const CARD_SLIP_INNER_W = 267;
+    const CARD_TOTAL_W = 528;
+    const YEAR_COL_ZOOM_W = 584;
+    const EMPTY_COL_ZOOM_W = 56;
+
+    const MATERIALS = [
+      { id: "paper", label: "Paper" },
+      { id: "wood", label: "Wood" },
+      { id: "metal", label: "Metal" },
+      { id: "plastic", label: "Plastic" },
+      { id: "foam", label: "Foam" },
+      { id: "polymers", label: "Polymers" }
+    ];
+
+    const RECORDS = [
+      // 1977 (4)
+      { year: 1977, row: 0, img: "1977_Paulsen_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "Paulsen", matText: "White cardstock", source: "Core Samples, photographic slide", mats: ["paper"] },
+      { year: 1977, row: 1, img: "1977_kyrk_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "M. Kyrk", matText: "White cardstock", source: "Core Samples, photographic slide", mats: ["paper"] },
+      { year: 1977, row: 2, img: "1977_ST_01.jpg", course: "ARCH 414", date: "Fall 1977", student: "Stanislaw", matText: "Wood sheet and cardstock", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1977, row: 3, img: "1977_ST_02.jpg", course: "ARCH 414", date: "Fall 1977", student: "Stanislaw", matText: "Wood sheet and cardstock", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+
+      // 1981 (2)
+      { year: 1981, row: 0, img: "1981_molly_01.jpg", course: "ARCH 414", date: "Fall 1981", student: "Molly Schneider", matText: "Model-making cardboard and wood strips", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood"] },
+      { year: 1981, row: 1, img: "1981_molly_02.jpg", course: "ARCH 414", date: "Fall 1981", student: "Molly Schneider", matText: "Model-making cardboard and wood strips", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood"] },
+
+      // 1982 (2)
+      { year: 1982, row: 0, img: "1982_cooperman_03.jpg", course: "ARCH 415", date: "Winter 1982", student: "William Cooperman, Michael Moran, David Piscuskas, Kathleen Rusch, Catherine Wilson", matText: "Clear plastic sheets, cardstock, and thin wood sheets", source: "Core Samples, book", mats: ["paper", "wood", "plastic"] },
+      { year: 1982, row: 1, img: "1982_cooperman_02.jpg", course: "ARCH 415", date: "Winter 1982", student: "William Cooperman, Michael Moran, David Piscuskas, Kathleen Rusch, Catherine Wilson", matText: "Clear plastic sheets, cardstock, and thin wood sheets", source: "https://www.usmodernist.org/AIALAX/AIALAX-1982-02.pdf#page=7", mats: ["paper", "wood", "plastic"] },
+
+      // 1983 (3)
+      { year: 1983, row: 0, img: "1983_Danelle_01.jpg", course: "ARCH 414", date: "Fall 1983", student: "Danelle Guthrie", matText: "Wood blocks", source: "Core Samples, book", mats: ["wood"] },
+      { year: 1983, row: 1, img: "1983_Yutaka_01.jpg", course: "ARCH 414", date: "Fall 1983", student: "Yutaka Masuda", matText: "Wood blocks and wood sheets", source: "Core Samples, book", mats: ["wood"] },
+      { year: 1983, row: 2, img: "1983_Yutaka_02.jpg", course: "ARCH 414", date: "Fall 1983", student: "Yutaka Masuda", matText: "Wood blocks and wood sheets", source: "Core Samples, book", mats: ["wood"] },
+
+      // 1993 (3)
+      { year: 1993, row: 0, img: "1993_Tanya_03.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, wood sheets, and wood strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1993, row: 1, img: "1993_Tanya_01.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, wood sheets, and wood strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+      { year: 1993, row: 2, img: "1993_Tanya_02.jpg", course: "ARCH 414", date: "Fall 1993", student: "Tanya V. Herle", matText: "Cardboard, wood sheets, and wood strips", source: "Core Samples, photographic slide", mats: ["paper", "wood"] },
+
+      // 1994 (1)
+      { year: 1994, row: 0, img: "1994_Joe_01.jpg", course: "ARCH 414", date: "Fall 1994", student: "Joe Tui", matText: "Cardboard, wood strips, translucent sheets, and metal mesh", source: "Core Samples, photographic slide", mats: ["paper", "wood", "metal", "plastic"] },
+
+      // 1997 (5)
+      { year: 1997, row: 0, img: "1997_Nicole_01.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron wire and paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 1, img: "1997_Nicole_02.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron wire and paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 2, img: "1997_Nicole_03.jpg", course: "ARCH 414", date: "Fall 1997", student: "Nicole Robertson", matText: "Iron wire and paper", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 3, img: "1997_Jennifer_01.jpg", course: "ARCH 414", date: "Fall 1997", student: "Jennifer Breaks", matText: "Iron wire and metal mesh", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+      { year: 1997, row: 4, img: "1997_Jennifer_02.jpg", course: "ARCH 414", date: "Fall 1997", student: "Jennifer Breaks", matText: "Iron wire and metal mesh", source: "Core Samples, photographic slide", mats: ["paper", "metal"] },
+
+      // 2010 (4)
+      { year: 2010, row: 0, img: "2010_Ido_01.jpg", course: "ARCH 415", date: "Winter 2010", student: "Ido Biran", matText: "Wood sheets and cardstock", source: "https://fr.scribd.com/document/61109181/Ido-Biran-CV-Portfolio-2011", mats: ["paper", "wood"] },
+      { year: 2010, row: 1, img: "2010_Cody_01.jpg", course: "ARCH 414", date: "Fall 2010", student: "Cody Campbell", matText: "PLA", source: "https://archinect.com/people/project/53644141/k-town-k-nection/53646458", mats: ["polymers"] },
+      { year: 2010, row: 2, img: "2010_Cody_02.jpg", course: "ARCH 414", date: "Fall 2010", student: "Cody Campbell", matText: "PLA", source: "https://archinect.com/people/project/53644141/k-town-k-nection/53646458", mats: ["polymers"] },
+      { year: 2010, row: 3, img: "2010_Kayeon_01.jpg", course: "ARCH 414", date: "Fall 2010", student: "Kayeon Lee", matText: "Laser-cut cardstock and dark-colored cardstock", source: "https://aud.ucla.edu/news-events/news/welcome-fall-2020-visiting-faculty-kayeon-lee-and-regina-teng", mats: ["paper"] },
+
+      // 2011 (2)
+      { year: 2011, row: 0, img: "2011_Cody_01.jpg", course: "ARCH 415", date: "Winter 2011", student: "Cody Campbell", matText: "Foam and model-making cardboard", source: "https://archinect.com/people/project/53644141/steel-house-diffused-living/53645992", mats: ["paper", "foam"] },
+      { year: 2011, row: 1, img: "2011_Cody_02.jpg", course: "ARCH 415", date: "Winter 2011", student: "Cody Campbell", matText: "Foam and model-making cardboard", source: "https://archinect.com/people/project/53644141/steel-house-diffused-living/53645992", mats: ["paper", "foam"] },
+
+      // 2015 (1)
+      { year: 2015, row: 0, img: "2015_Dami_01.jpg", course: "ARCH 415", date: "Winter 2015", student: "Dami Olufowoshe", matText: "Wood, cardboard, and paper", source: "https://archinect.com/damio/project/c-a-s-e-s-t-u-d-y-8-5", mats: ["paper", "wood"] },
+
+      // 2017 (3)
+      { year: 2017, row: 0, img: "2017_aubreybauer_01.jpg", course: "ARCH 415", date: "Winter 2017", student: "@aubreybauer", matText: "Museum board", source: "https://www.instagram.com/p/BV5yOcyF_ns/", mats: ["paper"] },
+      { year: 2017, row: 1, img: "2017_Jena_01.jpg", course: "ARCH 414", date: "Spring 2017", student: "Jena Meeks and Joshua Nelson", matText: "Colored Mat Board, Museum Board", source: "https://archinect.com/features/article/150014679/at-ucla-s-year-end-reviews-a-diversity-of-impressive-student-work-makes-for-a-loud-rumble", mats: ["paper"] },
+      { year: 2017, row: 2, img: "2017_Raoyang_01.jpg", course: "ARCH 414", date: "Spring 2017", student: "Raoyang Yang and Wen Wang", matText: "Museum Board, Basswood, Metal Mesh, PLA", source: "UCLA AUD Instagram (@uclaaud), June 14, 2017", mats: ["paper", "wood", "metal", "polymers"] },
+
+      // 2018 (2)
+      { year: 2018, row: 0, img: "2018_01.jpg", course: "ARCH 414", date: "Spring 2018", student: "N/A", matText: "Museum board", source: "https://www.sohu.com/a/249465156_655396", mats: ["paper"] },
+      { year: 2018, row: 1, img: "2018_02.jpg", course: "ARCH 414", date: "Spring 2018", student: "N/A", matText: "White cardstock, museum board, and metal mesh", source: "https://www.sohu.com/a/249465156_655396", mats: ["paper", "metal"] },
+
+      // 2019 (1)
+      { year: 2019, row: 0, img: "2019_Jacob_01.jpg", course: "ARCH 414", date: "Winter 2019", student: "Jacob Sertich", matText: "Acrylic, 3D-printed components, and museum board", source: "https://www.instagram.com/p/BySzTqeAcwG/", mats: ["paper", "plastic", "polymers"] },
+
+      // 2023 (9)
+      { year: 2023, row: 0, img: "2023_Yitao_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Yitao Gu and Kinamee Rhodes", matText: "PLA, acrylic, and wood sheets", source: "https://aud.ucla.edu/student-work/archive/yitao-gu-and-kinamee-rhodes-fungus-among-us", mats: ["wood", "plastic", "polymers"] },
+      { year: 2023, row: 1, img: "2023_Yitao_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Yitao Gu and Kinamee Rhodes", matText: "PLA, acrylic, and wood sheets", source: "https://aud.ucla.edu/student-work/archive/yitao-gu-and-kinamee-rhodes-fungus-among-us", mats: ["wood", "plastic", "polymers"] },
+      { year: 2023, row: 2, img: "2023_Camille_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Camille Castillo, Qinyi Wu, and Zixin Wu", matText: "Wood strips, foam board, metallic paint, and PLA", source: "https://aud.ucla.edu/student-work/archive/camille-castillo-qinyi-wu-and-zixin-wu-s-tale-of-two-volumes", mats: ["wood", "metal", "foam", "polymers"] },
+      { year: 2023, row: 3, img: "2023_Riley_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Riley Hammond and Shan Tang", matText: "Iridescent film, mirrored acrylic, plastic film, PLA, and wood strips", source: "https://aud.ucla.edu/student-work/archive/hammond-tang-cds-spring2023", mats: ["paper", "wood", "plastic", "polymers"] },
+      { year: 2023, row: 4, img: "2023_Qing_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Qing Yin and MingXi Cao", matText: "Wood strips, PLA, fluorescent acrylic sheets, and plastic film", source: "https://issuu.com/wudiyinqing16/docs/port_new_career_fair6", mats: ["wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 5, img: "2023_Qing_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Qing Yin and MingXi Cao", matText: "Wood strips, PLA, fluorescent acrylic sheets, and plastic film", source: "https://issuu.com/wudiyinqing16/docs/port_new_career_fair6", mats: ["wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 6, img: "2023_Pingting_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, wood sheets, and thin plastic sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 7, img: "2023_Pingting_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, wood sheets, and thin plastic sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
+      { year: 2023, row: 8, img: "2023_Pingting_03.jpg", course: "ARCH 414–415", date: "Winter–Spring 2023", student: "Pingting Li and Xinyi Li", matText: "Paper, PLA, wood sheets, and thin plastic sheets", source: "https://issuu.com/pingtingli/docs/portfolio_of_pingting_li-future_100-seperated_pages", mats: ["paper", "wood", "plastic", "foam", "polymers"] },
+
+      // 2024 (5)
+      { year: 2024, row: 0, img: "2024_Peiyin_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["polymers"] },
+      { year: 2024, row: 1, img: "2024_Peiyin_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA, wood sheets", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["wood", "polymers"] },
+      { year: 2024, row: 2, img: "2024_Peiyin_03.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Peiyin Chou and Soe Naing Win", matText: "PLA, wood sheets", source: "https://issuu.com/mars0204/docs/peiyin_chou_portfolio", mats: ["wood", "polymers"] },
+      { year: 2024, row: 3, img: "2024_HoiXenPei_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Hoi Xen Pei and Mengru Zhao", matText: "PLA, wood sheets, and foam board", source: "https://issuu.com/xenpaper/docs/selected_works", mats: ["wood", "foam", "polymers"] },
+      { year: 2024, row: 4, img: "2024_HoiXenPei_02.jpg", course: "ARCH 414–415", date: "Winter–Spring 2024", student: "Hoi Xen Pei and Mengru Zhao", matText: "PLA, wood sheets, and foam board", source: "https://issuu.com/xenpaper/docs/selected_works", mats: ["wood", "foam", "polymers"] },
+
+      // 2025 (2)
+      { year: 2025, row: 0, img: "2025_Emalee_01.jpg", course: "ARCH 414", date: "Winter 2025", student: "Emalee Davison and Nabil Davison", matText: "PLA, birch plywood, metal mesh and acrylic", source: "https://issuu.com/nabildavidson/docs/emalee_davidson_portfolio_202", mats: ["wood", "metal", "plastic", "foam", "polymers"] },
+      { year: 2025, row: 1, img: "2025_Emalee_02.jpg", course: "ARCH 414", date: "Winter 2025", student: "Emalee Davison and Nabil Davison", matText: "PLA, birch plywood, metal mesh and acrylic", source: "https://issuu.com/nabildavidson/docs/emalee_davidson_portfolio_202", mats: ["wood", "metal", "plastic", "foam", "polymers"] },
+
+      // 2026 (1)
+      { year: 2026, row: 0, img: "2026_JoanneShirui_01.jpg", course: "ARCH 414–415", date: "Winter–Spring 2026", student: "Joanne Liang and Shirui Zhu", matText: "PLA, PETG, plywood, model-making cardstock, and wood sheets", source: "Photograph by the author", mats: ["paper", "wood", "plastic", "polymers"] }
+    ];
+
+    const ACTIVE_YEARS = new Set(RECORDS.map((r) => r.year));
+
+    const stage = document.getElementById("stage");
+    const navEl = document.getElementById("material-nav");
+    const ticksEl = document.getElementById("ticks-container");
+    const yearsEl = document.getElementById("years-container");
+    const cardsLayer = document.getElementById("cards-layer");
+    const axisLine = document.getElementById("axis-line");
+    const axisDot = document.getElementById("axis-dot");
+    const axisBandBg = document.getElementById("axis-band-bg");
+    const axisReadout = document.getElementById("axis-readout");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 1. Build 6 vertical, right-aligned text-only material filter buttons
+    const matBtns = new Map();
+    let lockedMat = null;
+    let hoveredMat = null;
+
+    MATERIALS.forEach((mat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mat-btn";
+      btn.textContent = mat.label;
+      btn.setAttribute("aria-pressed", "false");
+
+      btn.addEventListener("mouseenter", () => {
+        hoveredMat = mat.id;
+        applyFilterState();
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        hoveredMat = null;
+        applyFilterState();
+      });
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lockedMat = lockedMat === mat.id ? null : mat.id;
+        applyFilterState();
+      });
+
+      navEl.appendChild(btn);
+      matBtns.set(mat.id, btn);
+    });
+
+    // 2. Build 50 timeline ticks & year labels
+    const tickEls = new Map();
+    const yearLabelEls = new Map();
+
+    for (let yr = START_YEAR; yr <= END_YEAR; yr++) {
+      const isMajor = yr % 5 === 0;
+      const isActiveYr = ACTIVE_YEARS.has(yr);
+
+      const tick = document.createElement("div");
+      tick.className = isMajor ? "tick is-major" : "tick";
+      ticksEl.appendChild(tick);
+      tickEls.set(yr, tick);
+
+      const lbl = document.createElement("div");
+      lbl.className = isMajor ? "year-label is-major" : "year-label";
+      if (!isActiveYr && !isMajor) lbl.classList.add("is-empty-zoom");
+      lbl.textContent = String(yr);
+      yearsEl.appendChild(lbl);
+      yearLabelEls.set(yr, lbl);
+    }
+
+    // 3. Build 48 morphing record cards with real 1000px images + printed specimen slips
+    const cardEntries = [];
+    let hoveredRecord = null;
+
+    RECORDS.forEach((rec) => {
+      const card = document.createElement("article");
+      card.className = "record-card";
+      card.title = rec.student ? `${rec.year} · ${rec.student}` : `${rec.year}`;
+
+      const photo = document.createElement("div");
+      photo.className = "card-photo";
+      const img = document.createElement("img");
+      img.src = encodeURI(`首页缩略图_1000px/${rec.img}`);
+      img.alt = rec.student ? `${rec.year} — ${rec.student}` : `${rec.year} Studio Record`;
+      img.draggable = false;
+      img.decoding = "async";
+      photo.appendChild(img);
+
+      const slip = document.createElement("div");
+      slip.className = "card-slip";
+
+      const isLongStudent = rec.student.length > 30;
+      const isUrlSource = /^https?:\/\//i.test(rec.source);
+      const sourceHtml = isUrlSource
+        ? `<a class="slip-link" href="${escapeHtml(rec.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rec.source)}</a>`
+        : escapeHtml(rec.source);
+
+      slip.innerHTML = `
+        <div class="slip-row-header">
+          <div class="slip-course"><span class="slip-ink">${escapeHtml(rec.course)}</span></div>
+          <div class="slip-date"><span class="slip-ink">${escapeHtml(rec.date)}</span></div>
+        </div>
+        <div class="slip-row-student">
+          <span class="slip-key slip-ink">${rec.student ? "STUDENT" : ""}</span>
+          <div class="slip-student-val slip-ink${isLongStudent ? " is-long" : ""}">${escapeHtml(rec.student)}</div>
+        </div>
+        <div class="slip-row-materials">
+          <span class="slip-key slip-ink">${rec.matText ? "MODEL MATERIALS" : ""}</span>
+          <div class="slip-mat-val slip-ink">${escapeHtml(rec.matText)}</div>
+        </div>
+        <div class="slip-row-source">
+          <span class="slip-key slip-ink">${rec.source ? "SOURCE" : ""}</span>
+          <div class="slip-src-val slip-ink">${sourceHtml}</div>
+        </div>
+      `;
+
+      const link = slip.querySelector(".slip-link");
+      if (link) {
+        link.addEventListener("mousedown", (e) => e.stopPropagation());
+        link.addEventListener("click", (e) => e.stopPropagation());
+      }
+
+      card.appendChild(photo);
+      card.appendChild(slip);
+      cardsLayer.appendChild(card);
+
+      card.addEventListener("mouseenter", () => {
+        hoveredRecord = rec;
+        updateReadout();
+      });
+      card.addEventListener("mouseleave", () => {
+        hoveredRecord = null;
+        updateReadout();
+      });
+
+      card.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        if (targetZoomT < 0.8) {
+          focusYearAtZoom(rec.year, 1, 128);
+        } else {
+          resetOverview();
+        }
+      });
+
+      cardEntries.push({
+        el: card,
+        photo,
+        slip,
+        rec,
+        mats: new Set(rec.mats)
+      });
+    });
+
+    // 4. Continuous 3-Stage Semantic Zoom & Pan Engine
+    //    Stage 1 (0.00 - 0.62): Photo grows smoothly, zero slip frame
+    //    Stage 2 (0.62 - 0.92): Blank printed grid skeleton sweeps open (text strictly hidden)
+    //    Stage 3 (0.92 - 1.00): Frame is 100% open -> text inks in cleanly (110ms)
+    let zoomT = 0;
+    let targetZoomT = 0;
+    let panX = 0;
+    let targetPanX = 0;
+    let panY = 0;
+    let targetPanY = 0;
+    let lerpRate = 0.2;
+    let isInked = false;
+    let rafId = null;
+
+    function getYearWidths(t) {
+      const widths = [];
+      for (let yr = START_YEAR; yr <= END_YEAR; yr++) {
+        const endW = ACTIVE_YEARS.has(yr) ? YEAR_COL_ZOOM_W : EMPTY_COL_ZOOM_W;
+        widths.push(BASE_STEP + (endW - BASE_STEP) * t);
+      }
+      return widths;
+    }
+
+    function computeYearPositions(t) {
+      const widths = getYearWidths(t);
+      const xs = new Map();
+      let cur = BASE_ORIGIN_X;
+      for (let i = 0; i < widths.length; i++) {
+        xs.set(START_YEAR + i, cur);
+        if (i < widths.length - 1) cur += widths[i];
+      }
+      return { xs, totalEnd: cur };
+    }
+
+    function worldXAtFraction(u, t) {
+      const { xs } = computeYearPositions(t);
+      const clamped = Math.max(0, Math.min(END_YEAR - START_YEAR, u));
+      const idx = Math.floor(clamped);
+      const frac = clamped - idx;
+      const x0 = xs.get(START_YEAR + idx);
+      const x1 = xs.get(Math.min(END_YEAR, START_YEAR + idx + 1));
+      return x0 + (x1 - x0) * frac;
+    }
+
+    function fractionAtWorldX(wx, t) {
+      const { xs } = computeYearPositions(t);
+      for (let yr = START_YEAR; yr < END_YEAR; yr++) {
+        const x0 = xs.get(yr);
+        const x1 = xs.get(yr + 1);
+        if (wx <= x1) {
+          return (yr - START_YEAR) + (wx - x0) / Math.max(1, x1 - x0);
+        }
+      }
+      return END_YEAR - START_YEAR;
+    }
+
+    function clampPans(t, px, py) {
+      if (t <= 0.002) return { px: 0, py: 0 };
+      const { xs } = computeYearPositions(t);
+      const minX = 1280 - (xs.get(END_YEAR) + CARD_TOTAL_W + 64);
+      const maxX = 128 - xs.get(START_YEAR);
+      const clampedX = Math.max(minX, Math.min(maxX, px));
+
+      const rowStep = 22 + (284 - 22) * t;
+      const cardH = 20 + (CARD_PHOTO_ZOOM - 20) * t;
+      const axisY = 376 - 140 * t;
+      const startY = axisY + (32 + 6 * t);
+      const maxStackBottom = startY + 8 * rowStep + cardH + 40;
+      const minY = Math.min(0, 832 - maxStackBottom);
+      const clampedY = Math.max(minY, Math.min(0, py));
+
+      return { px: clampedX, py: clampedY };
+    }
+
+    function focusYearAtZoom(year, nextT, desiredScreenX = 128) {
+      lerpRate = 0.12;
+      targetZoomT = nextT;
+      const { xs } = computeYearPositions(nextT);
+      const rawPx = desiredScreenX - xs.get(year);
+      const { px, py } = clampPans(nextT, rawPx, 0);
+      targetPanX = px;
+      targetPanY = py;
+      scheduleRender();
+    }
+
+    function resetOverview() {
+      lerpRate = 0.14;
+      targetZoomT = 0;
+      targetPanX = 0;
+      targetPanY = 0;
+      scheduleRender();
+    }
+
+    function updateReadout() {
+      if (!hoveredRecord || zoomT > 0.25) {
+        axisReadout.classList.remove("is-visible");
+        return;
+      }
+      const { xs } = computeYearPositions(zoomT);
+      const axisY = 376 - 140 * zoomT;
+      axisReadout.textContent = String(hoveredRecord.year);
+      axisReadout.style.left = `${xs.get(hoveredRecord.year) + panX}px`;
+      axisReadout.style.top = `${axisY - 32}px`;
+      axisReadout.classList.add("is-visible");
+    }
+
+    function renderFrame() {
+      const t = zoomT;
+      const { xs, totalEnd } = computeYearPositions(t);
+
+      stage.classList.toggle("is-zoomed", t > 0.08);
+
+      // Axis geometry glides cleanly from y=376 (overview) -> y=236 (zoomed viewport)
+      const axisY = 376 - 140 * t;
+      axisBandBg.style.height = `${Math.max(0, axisY - 196 + 26)}px`;
+
+      const dotScreenX = (BASE_ORIGIN_X - 34) + panX;
+      axisDot.style.left = `${dotScreenX}px`;
+      axisDot.style.top = `${axisY}px`;
+      axisDot.style.opacity = String(Math.max(0, 1 - t * 2.5));
+
+      const lineStart = (BASE_ORIGIN_X - 32) + panX;
+      const lineEnd = (totalEnd + 32 + CARD_TOTAL_W * t) + panX;
+      const visibleLeft = t < 0.01 ? lineStart : Math.min(0, lineStart);
+      const visibleRight = t < 0.01 ? lineEnd : Math.max(1280, lineEnd);
+      axisLine.style.left = `${visibleLeft}px`;
+      axisLine.style.top = `${axisY}px`;
+      axisLine.style.width = `${visibleRight - visibleLeft}px`;
+
+      // Ticks & year labels
+      for (let yr = START_YEAR; yr <= END_YEAR; yr++) {
+        const sx = xs.get(yr) + panX;
+        const isMajor = yr % 5 === 0;
+        const isActiveYr = ACTIVE_YEARS.has(yr);
+
+        const tick = tickEls.get(yr);
+        const h = isMajor ? 16 : (isActiveYr ? 12 + 2 * t : 12);
+        tick.style.left = `${sx}px`;
+        tick.style.top = `${axisY - h}px`;
+        tick.style.height = `${h}px`;
+        tick.style.display = sx < -40 || sx > 1320 ? "none" : "block";
+
+        const lbl = yearLabelEls.get(yr);
+        lbl.style.left = `${sx}px`;
+        lbl.style.top = `${axisY + 11}px`;
+        if (isMajor) {
+          lbl.style.display = sx < -40 || sx > 1320 ? "none" : "block";
+          lbl.style.opacity = "1";
+        } else if (isActiveYr) {
+          const op = Math.max(0, Math.min(1, (t - 0.35) / 0.35));
+          lbl.style.display = op > 0.02 && sx > -40 && sx < 1320 ? "block" : "none";
+          lbl.style.opacity = String(op);
+        } else {
+          const op = Math.max(0, Math.min(1, (t - 0.65) / 0.35));
+          lbl.style.display = op > 0.02 && sx > -40 && sx < 1320 ? "block" : "none";
+          lbl.style.opacity = String(op);
+        }
+      }
+
+      // 3-Stage Cards Geometry:
+      // Stage 1: t < 0.62 -> photo grows alone (20 -> 168.8px)
+      // Stage 2: 0.62 <= t < 0.92 -> empty printed grid frame expands (0 -> 267px), text opacity: 0
+      // Stage 3: t >= 0.92 (hysteresis < 0.90) -> full frame open -> text inks in crisply
+      if (!isInked && t >= 0.92) {
+        isInked = true;
+      } else if (isInked && t < 0.90) {
+        isInked = false;
+      }
+
+      const photoSize = 20 + (CARD_PHOTO_ZOOM - 20) * t;
+      const rowStep = 22 + (284 - 22) * t;
+      const cardsStartY = axisY + (32 + 6 * t);
+      const isFramed = t >= 0.62;
+      const slipReveal = isFramed ? Math.max(0, Math.min(1, (t - 0.62) / 0.30)) : 0;
+      const slipWidth = CARD_SLIP_INNER_W * slipReveal;
+
+      cardEntries.forEach((entry) => {
+        const { el, photo, slip, rec } = entry;
+        const anchorX = xs.get(rec.year) + panX;
+        const leftX = anchorX - 10 * (1 - t);
+        const topY = cardsStartY + rec.row * rowStep + panY;
+
+        const totalW = isFramed ? photoSize + slipWidth + 1 : photoSize;
+        const totalH = photoSize;
+
+        if (leftX + totalW < -60 || leftX > 1340 || topY + totalH < 180 || topY > 880) {
+          el.style.display = "none";
+          return;
+        }
+
+        el.style.display = "flex";
+        el.classList.toggle("is-framed", isFramed);
+        el.classList.toggle("is-inked", isInked);
+        el.style.left = `${leftX}px`;
+        el.style.top = `${topY}px`;
+        el.style.width = `${totalW}px`;
+        el.style.height = `${totalH}px`;
+
+        photo.style.width = `${isFramed ? photoSize - 1 : photoSize}px`;
+        photo.style.height = `${isFramed ? photoSize - 2 : photoSize}px`;
+
+        if (!isFramed) {
+          slip.style.display = "none";
+        } else {
+          slip.style.display = "flex";
+          slip.style.height = `${photoSize - 2}px`;
+        }
+      });
+
+      updateReadout();
+    }
+
+    function animate() {
+      zoomT += (targetZoomT - zoomT) * lerpRate;
+      panX += (targetPanX - panX) * lerpRate;
+      panY += (targetPanY - panY) * lerpRate;
+
+      if (Math.abs(targetZoomT - zoomT) < 0.001 && Math.abs(targetPanX - panX) < 0.2 && Math.abs(targetPanY - panY) < 0.2) {
+        zoomT = targetZoomT;
+        panX = targetPanX;
+        panY = targetPanY;
+        renderFrame();
+        rafId = null;
+        return;
+      }
+
+      renderFrame();
+      rafId = requestAnimationFrame(animate);
+    }
+
+    function scheduleRender() {
+      if (!rafId) rafId = requestAnimationFrame(animate);
+    }
+
+    // Wheel: Zoom around cursor X (and horizontal pan for trackpad deltaX)
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      lerpRate = 0.22;
+      const rect = stage.getBoundingClientRect();
+      const scale = rect.width / 1280;
+      const cursorX = (e.clientX - rect.left) / scale;
+
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.8 && targetZoomT > 0.02) {
+        const { px, py } = clampPans(targetZoomT, targetPanX - e.deltaX / scale, targetPanY);
+        targetPanX = px;
+        targetPanY = py;
+        scheduleRender();
+        return;
+      }
+
+      const prevT = targetZoomT;
+      const nextT = Math.max(0, Math.min(1, prevT - e.deltaY * 0.0015));
+
+      if (nextT === 0) {
+        resetOverview();
+        return;
+      }
+
+      const worldXBefore = cursorX - targetPanX;
+      const fracYear = fractionAtWorldX(worldXBefore, prevT);
+      const worldXAfter = worldXAtFraction(fracYear, nextT);
+      const rawPanX = cursorX - worldXAfter;
+
+      const blendedPanX = nextT < 0.15 ? rawPanX * (nextT / 0.15) : rawPanX;
+      const { px, py } = clampPans(nextT, blendedPanX, targetPanY);
+
+      targetZoomT = nextT;
+      targetPanX = px;
+      targetPanY = py;
+      scheduleRender();
+    }, { passive: false });
+
+    // Click & drag panning when zoomed in
+    let dragState = null;
+    stage.addEventListener("mousedown", (e) => {
+      if (e.button !== 0 || e.target.closest(".mat-btn") || e.target.closest(".slip-link")) return;
+      if (targetZoomT <= 0.05) return;
+      const rect = stage.getBoundingClientRect();
+      const scale = rect.width / 1280;
+      dragState = {
+        startX: e.clientX,
+        startY: e.clientY,
+        origPanX: targetPanX,
+        origPanY: targetPanY,
+        scale
+      };
+      stage.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!dragState) return;
+      const dx = (e.clientX - dragState.startX) / dragState.scale;
+      const dy = (e.clientY - dragState.startY) / dragState.scale;
+      const { px, py } = clampPans(targetZoomT, dragState.origPanX + dx, dragState.origPanY + dy);
+      targetPanX = px;
+      targetPanY = py;
+      panX = px;
+      panY = py;
+      renderFrame();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (dragState) {
+        dragState = null;
+        stage.classList.remove("is-dragging");
+      }
+    });
+
+    // Double-click blank stage to reset overview
+    stage.addEventListener("dblclick", (e) => {
+      if (e.target.closest(".mat-btn") || e.target.closest(".record-card")) return;
+      if (targetZoomT > 0.05) resetOverview();
+    });
+
+    // 5. Filter State (works seamlessly at all zoom levels)
+    function applyFilterState() {
+      const activeMat = hoveredMat || lockedMat;
+      stage.classList.toggle("is-filtering", Boolean(activeMat));
+
+      matBtns.forEach((btn, id) => {
+        const isLocked = lockedMat === id;
+        const isActive = activeMat === id;
+        btn.classList.toggle("is-active", isLocked || isActive);
+        btn.setAttribute("aria-pressed", String(isLocked));
+      });
+
+      const litYears = new Set();
+      cardEntries.forEach((entry) => {
+        if (!activeMat) {
+          entry.el.classList.remove("is-match", "is-muted");
+        } else {
+          const match = entry.mats.has(activeMat);
+          entry.el.classList.toggle("is-match", match);
+          entry.el.classList.toggle("is-muted", !match);
+          if (match) litYears.add(entry.rec.year);
+        }
+      });
+
+      tickEls.forEach((tick, yr) => {
+        if (!activeMat) {
+          tick.classList.remove("is-dimmed", "is-lit");
+        } else {
+          const hasYear = litYears.has(yr);
+          tick.classList.toggle("is-lit", hasYear);
+          tick.classList.toggle("is-dimmed", !hasYear);
+        }
+      });
+
+      yearLabelEls.forEach((lbl, yr) => {
+        if (!activeMat) {
+          lbl.classList.remove("is-dimmed");
+        } else {
+          lbl.classList.toggle("is-dimmed", !litYears.has(yr));
+        }
+      });
+    }
+
+    // Click empty whitespace (without drag) to clear locked filter
+    let clickDownPos = null;
+    stage.addEventListener("mousedown", (e) => { clickDownPos = { x: e.clientX, y: e.clientY }; });
+    stage.addEventListener("click", (e) => {
+      if (clickDownPos && Math.hypot(e.clientX - clickDownPos.x, e.clientY - clickDownPos.y) > 5) return;
+      if (!e.target.closest(".mat-btn") && !e.target.closest(".record-card") && lockedMat) {
+        lockedMat = null;
+        applyFilterState();
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lockedMat) {
+          lockedMat = null;
+          hoveredMat = null;
+          applyFilterState();
+        } else if (targetZoomT > 0.05) {
+          resetOverview();
+        }
+        return;
+      }
+
+      if (e.key >= "1" && e.key <= "6") {
+        const target = MATERIALS[Number(e.key) - 1].id;
+        lockedMat = lockedMat === target ? null : target;
+        applyFilterState();
+        return;
+      }
+
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const ids = MATERIALS.map((m) => m.id);
+        const idx = lockedMat ? ids.indexOf(lockedMat) : -1;
+        const nextIdx = e.key === "ArrowDown"
+          ? (idx + 1) % ids.length
+          : (idx <= 0 ? ids.length - 1 : idx - 1);
+        lockedMat = ids[nextIdx];
+        applyFilterState();
+        return;
+      }
+
+      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && targetZoomT > 0.1) {
+        e.preventDefault();
+        lerpRate = 0.2;
+        const delta = e.key === "ArrowRight" ? -280 : 280;
+        const { px, py } = clampPans(targetZoomT, targetPanX + delta, targetPanY);
+        targetPanX = px;
+        targetPanY = py;
+        scheduleRender();
+      }
+    });
+
+    // Responsive stage scaling on narrower viewports
+    function fitStage() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / 1280, vh / 832, 1);
+      stage.style.transform = scale < 1 ? `scale(${scale})` : "";
+    }
+
+    window.addEventListener("resize", fitStage);
+    fitStage();
+    renderFrame();
+  </script>
 </body>
 </html>
