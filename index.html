@@ -478,6 +478,22 @@
       color: var(--black);
     }
 
+    .site-colophon {
+      position: absolute;
+      left: var(--margin-x);
+      bottom: 24px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--muted);
+      z-index: 25;
+      pointer-events: none;
+      user-select: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition: none !important;
@@ -506,6 +522,7 @@
     </section>
 
     <section class="cards-layer" id="cards-layer" aria-label="Model Records Timeline"></section>
+    <footer class="site-colophon" id="site-colophon">&copy; 2026 SHIRUI ZHU</footer>
   </main>
 
   <script>
@@ -621,6 +638,7 @@
     const ticksEl = document.getElementById("ticks-container");
     const yearsEl = document.getElementById("years-container");
     const cardsLayer = document.getElementById("cards-layer");
+    const colophonEl = document.getElementById("site-colophon");
     const axisLine = document.getElementById("axis-line");
     const axisDot = document.getElementById("axis-dot");
     const axisBandBg = document.getElementById("axis-band-bg");
@@ -926,6 +944,7 @@
       stage.classList.toggle("is-zoomed", t > 0.08);
 
       headerMask.style.height = `${layout.headerBottom}px`;
+      colophonEl.style.opacity = String(Math.max(0, 1 - t * 4));
 
       const dpr = window.devicePixelRatio || 1;
       const snapPx = (v) => Math.round(v * dpr) / dpr;
